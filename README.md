@@ -3,12 +3,14 @@
 Live website: **https://ziruihan.github.io/ActivityGap-site/**
 
 This public presentation edition uses Fengze's existing ActivityGap website, including its
-layout, navigation, figures and aggregate results. The initial website source revision is
+layout, navigation, figures, aggregate results and full interactive county atlas. The initial website source revision is
 `9a9a7cb51bbb755ffc84fd06945bf0fbf274baf1`. Research code and history, source data, processed
-tables and individual county predictions remain outside this repository.
+tables remain outside this repository. The user has authorized public release of the county predictions in the atlas.
 
-`atlas.html` is an explanatory placeholder. It does not contain the interactive county predictions.
-`publication.json` records which source revision was exported and when. Results remain draft
+`atlas.html` is the complete `results-site-atlas.html` release attachment prepared for Fengze's website,
+copied byte for byte (SHA-256 `399c1b79989e134d3e8213076a52f6670e6a5cece9c387cf493a6a9984432e10`).
+It contains the interactive maps and embedded county predictions. `publication.json` records its checksum,
+the source revision and export time. Results remain draft
 research findings from an unpublished snapshot; publishing the website does not finalize them.
 
 ## Updates

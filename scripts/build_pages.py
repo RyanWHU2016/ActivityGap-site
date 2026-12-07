@@ -1,5 +1,7 @@
 """Validate local website references and build the Pages artifact using only static presentation files."""
 import argparse
+import hashlib
+import json
 import shutil
 from html.parser import HTMLParser
 from pathlib import Path
@@ -21,6 +23,9 @@ def build(output):
     output = output.resolve()
     if output.exists():
         raise ValueError("Choose a fresh output directory")
+    record = json.loads((ROOT / "publication.json").read_text())
+    if hashlib.sha256((ROOT / "atlas.html").read_bytes()).hexdigest() != record["atlas"]["sha256"]:
+        raise ValueError("County atlas does not match the approved publication checksum")
     files = sorted(ROOT.glob("*.html"))
     files += sorted(path for path in (ROOT / "assets").rglob("*") if path.is_file())
     files += [ROOT / "publication.json", ROOT / ".nojekyll"]

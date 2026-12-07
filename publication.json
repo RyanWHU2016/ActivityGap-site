@@ -1,15 +1,20 @@
 {
   "project": "ActivityGap",
-  "edition": "aggregate presentation",
+  "edition": "presentation with interactive county atlas",
   "website_design": "Fengze and the ActivityGap team",
   "source_site_commit": "9a9a7cb51bbb755ffc84fd06945bf0fbf274baf1",
-  "publisher_commit": "9bff59b45b05d6a829fb6fc8724db4b3f23fd694",
-  "exported_at_utc": "2026-12-07T06:37:53+00:00",
+  "publisher_commit": "1286a7af6abdc522af1c1f9d6274c34f6a55e281",
+  "exported_at_utc": "2026-12-07T06:51:47+00:00",
+  "atlas": {
+    "release_tag": "county-atlas-preview-2026-12-05",
+    "asset_name": "results-site-atlas.html",
+    "sha256": "399c1b79989e134d3e8213076a52f6670e6a5cece9c387cf493a6a9984432e10"
+  },
+  "county_predictions_public": true,
   "excluded": [
     "research code and history",
     "raw and processed inputs",
-    "per-county predictions",
-    "interactive atlas"
+    "standalone prediction CSVs"
   ],
   "files": [
     ".nojekyll",
