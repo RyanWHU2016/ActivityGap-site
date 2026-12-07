@@ -16,29 +16,67 @@
 <p class="question">What data do the analyses stand on?</p>
 <h1>Every analysis reads the same two tables, 69 cities and 3,142 counties.</h1>
 <ul class="points">
-<li>Two analysis tables: 69 cities × 215 columns and 3,142 counties × 211 columns, each with unique GEOIDs; counties fall in 51 state groups (50 states and DC).</li>
-<li>All six exported CDC prevalence estimates and the seven non-transit EPA means are complete in both tables.</li>
-<li>Transit-distance means are missing in 80.5% of counties, so transit stays out of the county models.</li>
-<li>Some predictors carry nearly the same information: in counties, log intersection density and log pedestrian-network density correlate at 0.947.</li>
-<li>The Nov 7 revised masters changed only residential and employment density, in 3 cities and 30 counties (for example, Minneapolis employment density went from 171.85 to 21.28).</li>
-<li>Rio Arriba County, NM has no ACS income; models impute missing demographics inside training folds only.</li>
+<li>Two analysis tables: 69 cities × 215 columns and 3,142 counties × 211 columns, each with unique GEOIDs; county coverage spans 50 states and DC.</li>
+<li>All six CDC prevalence estimates and the seven non-transit EPA means are complete in both tables.</li>
+<li>Transit-distance means are missing in 80.52% of counties; one county has missing ACS estimates.</li>
 </ul>
-<p class="byline">Yu and Leafred · from <a title="Reference in the private research repository">PR #7</a>, <a title="Reference in the private research repository">PR #9</a></p>
+<p class="byline">Yu and Leafred · Data and exploratory analysis</p>
 </header>
-<h2>Sources</h2><div class="table-wrap"><table class="data">
-<thead><tr><th>Source</th><th>What it provides</th><th>Used in</th></tr></thead>
+<h2>Sources</h2>
+<div class="table-wrap"><table class="data">
+<thead><tr>
+<th scope="col">Dataset / vintage</th>
+<th scope="col">Information provided</th>
+<th scope="col">Geographic use</th>
+</tr></thead>
 <tbody>
-<tr><td>Althoff et al. (2017) release</td><td>Smartphone step data: step inequality (Gini) and mean steps for 69 US cities; country statistics; Walk Score</td><td>Starting point, Layer 1, Bridge</td></tr>
-<tr><td>EPA Smart Location Database</td><td>Built environment: walkability index, intersection density, land-use mix, densities, transit distance (population-weighted, with coverage)</td><td>Layer 1, Layer 2</td></tr>
-<tr><td>American Community Survey</td><td>Demographics: income, poverty, age, race and ethnicity shares, education</td><td>Layer 1, Layer 2</td></tr>
-<tr><td>CDC PLACES 2020</td><td>Prevalence of physical inactivity, obesity and diabetes (crude and age-adjusted)</td><td>Bridge, Layer 2</td></tr>
-</tbody></table></div><h2>From master files to analysis tables</h2><ul><li>Yu's revised <code>city_master_1pct.csv</code> and <code>county_master_1pct.csv</code> (Nov 7) are the single source. Their SHA-256 hashes are pinned in <code>config/sources.json</code>; a changed or missing file stops the build.</li><li><code>data/masters.py</code> turns them into the schema tables (<code>epa</code>, <code>acs</code>, <code>places</code>, <code>merged</code>) for cities and counties. ACS shares are computed from raw counts; median age is interpolated from age bands; GEOIDs keep their leading zeros.</li><li>Raw downloads and per-unit predictions stay on the shared Drive, never in Git.</li></ul><h2>County model inputs</h2><div class="table-wrap"><table class="data">
-<thead><tr><th>Group</th><th>County model inputs</th></tr></thead>
+<tr><td>Althoff city release (2017)</td><td>Activity inequality, walkability and source income context.</td><td>City</td></tr>
+<tr><td>ACS five-year, 2014-2018</td><td>Population, demographics, socioeconomic conditions and commuting.</td><td>City, County</td></tr>
+<tr><td>CDC PLACES, 2020 release</td><td>Adult health prevalence, including crude and age-adjusted estimates.</td><td>City, County</td></tr>
+<tr><td>EPA Smart Location Database v3</td><td>Built environment, land-use mix, street networks and transit accessibility.</td><td>City, County</td></tr>
+<tr><td>Census TIGER/Line, 2019</td><td>Geographic identifiers, boundaries and land area for alignment.</td><td>City, County</td></tr>
+</tbody></table></div>
+<h2>Missing-data checks</h2>
+<div class="table-wrap"><table class="data">
+<thead><tr>
+<th scope="col">Source / field group</th>
+<th scope="col">Cities: affected rows</th>
+<th scope="col">Counties: affected rows</th>
+<th scope="col">Observed issue</th>
+</tr></thead>
 <tbody>
-<tr><td>Demographic (9)</td><td>Median income, Poverty share, Median age, Age 65+ share, White non-Hispanic share, Black share, Hispanic share, Asian share, Bachelor&#x27;s degree share</td></tr>
-<tr><td>Built environment (3)</td><td>Walkability index, Intersection density, Land-use mix</td></tr>
-<tr><td>Excluded</td><td>Transit distance: EPA has no transit data for 80.5% of counties (used at city level only)</td></tr>
-</tbody></table></div><h2>Exploratory data analysis</h2><p class="aside">From the EDA notebook (C · Leafred). Click a figure to enlarge.</p><div class="figs"><figure class="fig"><a href="assets/figures/data/eda_01.png"><img src="assets/figures/data/eda_01.png" alt="Missingness by record (PR #9)" loading="lazy"></a><figcaption>Missingness by record (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_02.png"><img src="assets/figures/data/eda_02.png" alt="Transit population coverage (PR #9)" loading="lazy"></a><figcaption>Transit population coverage (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_03.png"><img src="assets/figures/data/eda_03.png" alt="City predictor distributions (PR #9)" loading="lazy"></a><figcaption>City predictor distributions (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_04.png"><img src="assets/figures/data/eda_04.png" alt="County predictor distributions (PR #9)" loading="lazy"></a><figcaption>County predictor distributions (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_05.png"><img src="assets/figures/data/eda_05.png" alt="City target and baseline distributions (PR #9)" loading="lazy"></a><figcaption>City target and baseline distributions (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_06.png"><img src="assets/figures/data/eda_06.png" alt="Predictor correlation matrices (PR #9)" loading="lazy"></a><figcaption>Predictor correlation matrices (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_07.png"><img src="assets/figures/data/eda_07.png" alt="Density and street-network overlap (PR #9)" loading="lazy"></a><figcaption>Density and street-network overlap (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_08.png"><img src="assets/figures/data/eda_08.png" alt="Exploratory city target relationships (PR #9)" loading="lazy"></a><figcaption>Exploratory city target relationships (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_09.png"><img src="assets/figures/data/eda_09.png" alt="Crude and age-adjusted outcome comparisons (PR #9)" loading="lazy"></a><figcaption>Crude and age-adjusted outcome comparisons (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_10.png"><img src="assets/figures/data/eda_10.png" alt="Geographic representation (PR #9)" loading="lazy"></a><figcaption>Geographic representation (PR #9)</figcaption></figure></div>
+<tr><td>Geographic identifiers and matching</td><td>0 / 69</td><td>0 / 3,142</td><td>All targets matched; unique GEOIDs.</td></tr>
+<tr><td>ACS estimates and aliases*</td><td>0 / 69</td><td>1 / 3,142 (0.032%)</td><td>Rio Arriba, NM: source suppression.</td></tr>
+<tr><td>CDC: six health estimates</td><td>0 / 69</td><td>0 / 3,142</td><td>Complete.</td></tr>
+<tr><td>EPA: seven non-transit means</td><td>0 / 69</td><td>0 / 3,142</td><td>Complete.</td></tr>
+<tr><td>EPA: transit-distance mean**</td><td>1 / 69 (1.45%)</td><td>2,530 / 3,142 (80.52%)</td><td>Baton Rouge and counties without valid distance weight.</td></tr>
+<tr><td>Althoff: retained city measurements</td><td>0 / 69</td><td>Not applicable</td><td>Complete for the 69 cities.</td></tr>
+</tbody></table></div>
+<p class="aside">* ACS: Census suppressed affected Rio Arriba estimates after collection errors: 81 source estimates plus one duplicate income alias are missing.</p>
+<p class="aside">** Transit: EPA source codes combine missing coverage and distances beyond its cutoff. Missing values do not mean zero distance or no transit service.</p>
+<h2>Environment and research outcomes</h2>
+<div class="table-wrap"><table class="data">
+<thead><tr>
+<th scope="col">Environment</th>
+<th scope="col">City: Step Gini</th>
+<th scope="col">County: obesity</th>
+<th scope="col">County: inactivity</th>
+<th scope="col">County: diabetes</th>
+</tr></thead>
+<tbody>
+<tr><td>Residential density</td><td class="num">-0.681</td><td class="num">-0.275</td><td class="num">-0.276</td><td class="num">-0.158</td></tr>
+<tr><td>Employment density</td><td class="num">-0.766</td><td class="num">-0.277</td><td class="num">-0.283</td><td class="num">-0.176</td></tr>
+<tr><td>Jobs-household mix</td><td class="num">-0.036</td><td class="num">-0.136</td><td class="num">-0.337</td><td class="num">-0.360</td></tr>
+<tr><td>Employment diversity</td><td class="num">0.036</td><td class="num">-0.387</td><td class="num">-0.523</td><td class="num">-0.537</td></tr>
+<tr><td>Intersection density</td><td class="num">-0.563</td><td class="num">-0.206</td><td class="num">-0.224</td><td class="num">-0.119</td></tr>
+<tr><td>Pedestrian-network density</td><td class="num">-0.385</td><td class="num">-0.245</td><td class="num">-0.279</td><td class="num">-0.161</td></tr>
+<tr><td>EPA walkability index</td><td class="num">-0.644</td><td class="num">-0.400</td><td class="num">-0.506</td><td class="num">-0.394</td></tr>
+<tr><td>Transit distance</td><td class="num">0.680</td><td class="num">0.068</td><td class="num">0.022</td><td class="num">-0.057</td></tr>
+</tbody></table></div>
+<div class="figs">
+<figure class="fig"><a href="assets/figures/data/city_employment_step_gini.png"><img src="assets/figures/data/city_employment_step_gini.png" alt="Scatterplot of employment density and Step Gini in 69 cities. Spearman rho is -0.766." width="1320" height="1100" loading="lazy"></a><figcaption>City employment density and Step Gini</figcaption></figure>
+<figure class="fig"><a href="assets/figures/data/county_walkability_inactivity_hexbin.png"><img src="assets/figures/data/county_walkability_inactivity_hexbin.png" alt="Hexagonal density plot of EPA walkability and age-adjusted physical inactivity across 3,142 counties. Spearman rho is -0.506; color indicates county count on a logarithmic scale." width="1320" height="1100" loading="lazy"></a><figcaption>County walkability and inactivity</figcaption></figure>
+</div>
 <nav class="pager" id="pager" aria-label="Previous and next part"></nav>
 </main>
 <footer class="foot"><p>Draft results from open pull requests on an unpublished data snapshot. Predictive comparisons, not causal effects. Each page is maintained by its owner in <code>web/site/</code>.</p></footer>
