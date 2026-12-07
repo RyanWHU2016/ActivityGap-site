@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where models miss · ActivityGap</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<!-- Owners: A · Zirui (income and race), C · Leafred (geography), B · Yu (gender), D · Fengze (scale) (bias.html). Shared pieces live in assets/style.css and assets/site.js (talk order and menu). -->
+<header class="top"><a class="brand" href="index.html">ActivityGap</a><nav id="site-nav" aria-label="Parts of the talk"></nav></header>
+<main>
+<header class="opener">
+<p class="kicker" id="part">Where models miss</p>
+<p class="question">Do the models serve some places worse than others?</p>
+<h1>Errors are largest in low-income counties, and Colorado is overpredicted on all three outcomes.</h1>
+<ul class="points">
+<li>None of the 12 correlations between county residuals and racial or ethnic composition has an interval that excludes zero.</li>
+<li>Leaving one state out, XGBoost has a lower pooled error than Ridge for every outcome. Colorado is the hardest state for XGBoost on all three outcomes: mean absolute error 5.29 / 6.13 / 2.17 pp and mean signed error +5.29 / +6.13 / +2.17 pp for physical inactivity / obesity / diabetes.</li>
+<li>Residuals are prediction minus observation: positive means the model overpredicts.</li>
+</ul>
+<p class="byline">Zirui, Leafred, Yu and Fengze · from <a title="Reference in the private research repository">PR #9</a>, <a title="Reference in the private research repository">PR #10</a>, <a title="Reference in the private research repository">PR #11</a></p>
+</header>
+<h2>Income</h2><div class="table-wrap"><table class="data">
+<caption>XGBoost, primary analysis; 95% intervals from 200 state-bootstrap draws. 1 county with missing income is not shown.</caption>
+<thead><tr><th>Income tercile</th><th class="num">Counties</th><th class="num">MAE (pp)</th><th class="num">95% CI</th><th class="num">Mean residual (pp)</th><th class="num">95% CI</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="6">Physical inactivity</td></tr>
+<tr><td>Low</td><td class="num">1,047</td><td class="num">2.59</td><td class="num">[2.01, 3.15]</td><td class="num">−0.08</td><td class="num">[−1.28, +1.15]</td></tr>
+<tr><td>Middle</td><td class="num">1,047</td><td class="num">2.09</td><td class="num">[1.83, 2.42]</td><td class="num">−0.02</td><td class="num">[−0.57, +0.73]</td></tr>
+<tr><td>High</td><td class="num">1,047</td><td class="num">2.01</td><td class="num">[1.74, 2.31]</td><td class="num">+0.10</td><td class="num">[−0.50, +0.84]</td></tr>
+<tr class="group"><td colspan="6">Obesity</td></tr>
+<tr><td>Low</td><td class="num">1,047</td><td class="num">2.52</td><td class="num">[2.15, 3.00]</td><td class="num">−0.08</td><td class="num">[−1.14, +0.92]</td></tr>
+<tr><td>Middle</td><td class="num">1,047</td><td class="num">2.25</td><td class="num">[1.98, 2.54]</td><td class="num">−0.07</td><td class="num">[−0.81, +0.87]</td></tr>
+<tr><td>High</td><td class="num">1,047</td><td class="num">2.40</td><td class="num">[2.16, 2.63]</td><td class="num">0.00</td><td class="num">[−0.75, +0.81]</td></tr>
+<tr class="group"><td colspan="6">Diabetes</td></tr>
+<tr><td>Low</td><td class="num">1,047</td><td class="num">0.92</td><td class="num">[0.76, 1.11]</td><td class="num">−0.04</td><td class="num">[−0.38, +0.35]</td></tr>
+<tr><td>Middle</td><td class="num">1,047</td><td class="num">0.85</td><td class="num">[0.74, 0.97]</td><td class="num">−0.04</td><td class="num">[−0.35, +0.29]</td></tr>
+<tr><td>High</td><td class="num">1,047</td><td class="num">0.79</td><td class="num">[0.67, 0.91]</td><td class="num">0.00</td><td class="num">[−0.25, +0.31]</td></tr>
+</tbody></table></div><h2>Racial and ethnic composition</h2><div class="table-wrap"><table class="data">
+<caption>Correlation between XGBoost residuals and each group's population share, primary analysis.</caption>
+<thead><tr><th>County share</th><th class="num">Residual correlation r</th><th class="num">95% CI</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="3">Physical inactivity</td></tr>
+<tr><td>White non-Hispanic share</td><td class="num">+0.046</td><td class="num">[−0.221, +0.291]</td></tr>
+<tr><td>Black share</td><td class="num">−0.010</td><td class="num">[−0.164, +0.125]</td></tr>
+<tr><td>Hispanic share</td><td class="num">−0.100</td><td class="num">[−0.428, +0.353]</td></tr>
+<tr><td>Asian share</td><td class="num">+0.036</td><td class="num">[−0.069, +0.126]</td></tr>
+<tr class="group"><td colspan="3">Obesity</td></tr>
+<tr><td>White non-Hispanic share</td><td class="num">+0.028</td><td class="num">[−0.191, +0.252]</td></tr>
+<tr><td>Black share</td><td class="num">+0.004</td><td class="num">[−0.161, +0.143]</td></tr>
+<tr><td>Hispanic share</td><td class="num">−0.063</td><td class="num">[−0.348, +0.342]</td></tr>
+<tr><td>Asian share</td><td class="num">+0.073</td><td class="num">[−0.021, +0.155]</td></tr>
+<tr class="group"><td colspan="3">Diabetes</td></tr>
+<tr><td>White non-Hispanic share</td><td class="num">+0.094</td><td class="num">[−0.123, +0.306]</td></tr>
+<tr><td>Black share</td><td class="num">−0.036</td><td class="num">[−0.182, +0.063]</td></tr>
+<tr><td>Hispanic share</td><td class="num">−0.086</td><td class="num">[−0.361, +0.340]</td></tr>
+<tr><td>Asian share</td><td class="num">+0.021</td><td class="num">[−0.047, +0.076]</td></tr>
+</tbody></table></div><div class="figs"><figure class="fig"><a href="assets/figures/bias/income_error_inactivity.png"><img src="assets/figures/bias/income_error_inactivity.png" alt="Error by income tercile, physical inactivity, XGBoost (PR #10)" loading="lazy"></a><figcaption>Error by income tercile, physical inactivity, XGBoost (PR #10)</figcaption></figure><figure class="fig"><a href="assets/figures/bias/race_residual_diabetes.png"><img src="assets/figures/bias/race_residual_diabetes.png" alt="Residuals and racial composition, diabetes, XGBoost (PR #10)" loading="lazy"></a><figcaption>Residuals and racial composition, diabetes, XGBoost (PR #10)</figcaption></figure></div><details><summary>Same checks for the Ridge reference (PR #11)</summary><div class="figs"><figure class="fig"><a href="assets/figures/bias/ridge_income_error_inactivity.png"><img src="assets/figures/bias/ridge_income_error_inactivity.png" alt="Error by income tercile, physical inactivity, Ridge reference (PR #11)" loading="lazy"></a><figcaption>Error by income tercile, physical inactivity, Ridge reference (PR #11)</figcaption></figure><figure class="fig"><a href="assets/figures/bias/ridge_race_residual_diabetes.png"><img src="assets/figures/bias/ridge_race_residual_diabetes.png" alt="Residuals and racial composition, diabetes, Ridge reference (PR #11)" loading="lazy"></a><figcaption>Residuals and racial composition, diabetes, Ridge reference (PR #11)</figcaption></figure></div></details><h2>Geography: leave one state out</h2><p>Each of the 51 folds holds out one jurisdiction; Ridge and XGBoost use identical counties, inputs and folds (C · Leafred).</p><div class="table-wrap"><table class="data">
+<thead><tr><th>Outcome</th><th class="num">Ridge MAE (pp)</th><th class="num">XGBoost MAE (pp)</th><th class="num">States where XGBoost is better</th></tr></thead>
+<tbody>
+<tr><td>Physical inactivity</td><td class="num">2.50</td><td class="num">2.18</td><td class="num">33 of 51</td></tr>
+<tr><td>Obesity</td><td class="num">2.49</td><td class="num">2.38</td><td class="num">24 of 51</td></tr>
+<tr><td>Diabetes</td><td class="num">0.91</td><td class="num">0.82</td><td class="num">34 of 51</td></tr>
+</tbody></table></div><div class="figs wide"><figure class="fig"><a href="assets/figures/bias/geography_mae_map.png"><img src="assets/figures/bias/geography_mae_map.png" alt="Mean absolute error by state, models with demographics and built environment (PR #9)" loading="lazy"></a><figcaption>Mean absolute error by state, models with demographics and built environment (PR #9)</figcaption></figure></div><h2>Still to come</h2><p>Two audits are planned and not delivered yet: gender (Yu, <code>reports/bias/gender.csv</code>) and scale (Fengze, <code>reports/bias/scale.csv</code>).</p>
+<nav class="pager" id="pager" aria-label="Previous and next part"></nav>
+</main>
+<footer class="foot"><p>Draft results from open pull requests on an unpublished data snapshot. Predictive comparisons, not causal effects. Each page is maintained by its owner in <code>web/site/</code>.</p></footer>
+</body>
+</html>

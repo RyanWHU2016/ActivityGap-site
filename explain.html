@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What drives predictions · ActivityGap</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<!-- Owner: A · Zirui (explain.html). Shared pieces live in assets/style.css and assets/site.js (talk order and menu). -->
+<header class="top"><a class="brand" href="index.html">ActivityGap</a><nav id="site-nav" aria-label="Parts of the talk"></nav></header>
+<main>
+<header class="opener">
+<p class="kicker" id="part">What drives predictions</p>
+<p class="question">Which inputs do the county predictions lean on, and how much do the 12 inputs overlap?</p>
+<h1>Education and income drive the predictions; the best built-environment input ranks 7th.</h1>
+<ul class="points">
+<li>In the full XGBoost model, The most important input is Bachelor's degree share for physical inactivity; Bachelor's degree share for obesity; Median income for diabetes (mean absolute SHAP value on held-out counties).</li>
+<li>The highest-ranked built-environment input is walkability index, at rank 7 for physical inactivity.</li>
+<li>Several inputs carry overlapping information: median age and age 65+ share, r = +0.91; walkability index and intersection density, r = +0.83; median income and poverty share, r = −0.74.</li>
+<li>Physical inactivity correlates most with bachelor's degree share (−0.73), median income (−0.71), poverty share (+0.67) (unweighted Pearson). Marginal correlations are not adjusted or causal effects.</li>
+</ul>
+<p class="byline">Zirui · from <a title="Reference in the private research repository">PR #10</a>, <a title="Reference in the private research repository">PR #14</a></p>
+</header>
+<h2>Which inputs matter most? (SHAP, XGBoost)</h2><div class="table-wrap"><table class="data">
+<caption>Top five inputs per outcome; rank intervals from 200 state-bootstrap draws.</caption>
+<thead><tr><th class="num">Rank</th><th>Input</th><th class="num">Mean |SHAP| (pp)</th><th class="num">Rank 95% interval</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="4">Physical inactivity</td></tr>
+<tr><td class="num">1</td><td>Bachelor&#x27;s degree share</td><td class="num">2.099</td><td class="num">1–1</td></tr>
+<tr><td class="num">2</td><td>Median income</td><td class="num">1.247</td><td class="num">2–2</td></tr>
+<tr><td class="num">3</td><td>Black share</td><td class="num">1.060</td><td class="num">3–3</td></tr>
+<tr><td class="num">4</td><td>Poverty share</td><td class="num">0.673</td><td class="num">4–4</td></tr>
+<tr><td class="num">5</td><td>Hispanic share</td><td class="num">0.352</td><td class="num">5–7</td></tr>
+<tr class="group"><td colspan="4">Obesity</td></tr>
+<tr><td class="num">1</td><td>Bachelor&#x27;s degree share</td><td class="num">1.898</td><td class="num">1–1</td></tr>
+<tr><td class="num">2</td><td>Black share</td><td class="num">0.725</td><td class="num">2–2</td></tr>
+<tr><td class="num">3</td><td>Poverty share</td><td class="num">0.442</td><td class="num">3–4</td></tr>
+<tr><td class="num">4</td><td>Hispanic share</td><td class="num">0.427</td><td class="num">3–5</td></tr>
+<tr><td class="num">5</td><td>Asian share</td><td class="num">0.364</td><td class="num">4–5</td></tr>
+<tr class="group"><td colspan="4">Diabetes</td></tr>
+<tr><td class="num">1</td><td>Median income</td><td class="num">0.901</td><td class="num">1–1</td></tr>
+<tr><td class="num">2</td><td>Bachelor&#x27;s degree share</td><td class="num">0.559</td><td class="num">2–2</td></tr>
+<tr><td class="num">3</td><td>White non-Hispanic share</td><td class="num">0.486</td><td class="num">3–3</td></tr>
+<tr><td class="num">4</td><td>Black share</td><td class="num">0.329</td><td class="num">4–6</td></tr>
+<tr><td class="num">5</td><td>Median age</td><td class="num">0.310</td><td class="num">4–6</td></tr>
+</tbody></table></div><div class="figs"><figure class="fig"><a href="assets/figures/explain/shap_inactivity_pct.png"><img src="assets/figures/explain/shap_inactivity_pct.png" alt="SHAP summary, physical inactivity (PR #10)" loading="lazy"></a><figcaption>SHAP summary, physical inactivity (PR #10)</figcaption></figure><figure class="fig"><a href="assets/figures/explain/shap_obesity_pct.png"><img src="assets/figures/explain/shap_obesity_pct.png" alt="SHAP summary, obesity (PR #10)" loading="lazy"></a><figcaption>SHAP summary, obesity (PR #10)</figcaption></figure><figure class="fig"><a href="assets/figures/explain/shap_diabetes_pct.png"><img src="assets/figures/explain/shap_diabetes_pct.png" alt="SHAP summary, diabetes (PR #10)" loading="lazy"></a><figcaption>SHAP summary, diabetes (PR #10)</figcaption></figure></div><h2>How much do the inputs overlap?</h2><div class="table-wrap"><table class="data">
+<thead><tr><th>Strongly correlated pair</th><th class="num">Pearson r</th><th class="num">Counties</th></tr></thead>
+<tbody>
+<tr><td>Median age · Age 65+ share</td><td class="num">+0.909</td><td class="num">3,142</td></tr>
+<tr><td>Walkability index · Intersection density</td><td class="num">+0.828</td><td class="num">3,142</td></tr>
+<tr><td>Median income · Poverty share</td><td class="num">−0.742</td><td class="num">3,141</td></tr>
+</tbody></table></div><div class="figs"><figure class="fig"><a href="assets/figures/explain/inputs_pearson.png"><img src="assets/figures/explain/inputs_pearson.png" alt="Correlations among the 12 inputs, Pearson (PR #14)" loading="lazy"></a><figcaption>Correlations among the 12 inputs, Pearson (PR #14)</figcaption></figure><figure class="fig"><a href="assets/figures/explain/outcomes_pearson.png"><img src="assets/figures/explain/outcomes_pearson.png" alt="Input–outcome correlations, Pearson (PR #14)" loading="lazy"></a><figcaption>Input–outcome correlations, Pearson (PR #14)</figcaption></figure></div><details><summary>Spearman and population-weighted versions</summary><div class="figs"><figure class="fig"><a href="assets/figures/explain/inputs_spearman.png"><img src="assets/figures/explain/inputs_spearman.png" alt="Correlations among inputs, Spearman (PR #14)" loading="lazy"></a><figcaption>Correlations among inputs, Spearman (PR #14)</figcaption></figure><figure class="fig"><a href="assets/figures/explain/inputs_population_pearson.png"><img src="assets/figures/explain/inputs_population_pearson.png" alt="Correlations among inputs, population-weighted Pearson (PR #14)" loading="lazy"></a><figcaption>Correlations among inputs, population-weighted Pearson (PR #14)</figcaption></figure><figure class="fig"><a href="assets/figures/explain/outcomes_spearman.png"><img src="assets/figures/explain/outcomes_spearman.png" alt="Input–outcome correlations, Spearman (PR #14)" loading="lazy"></a><figcaption>Input–outcome correlations, Spearman (PR #14)</figcaption></figure><figure class="fig"><a href="assets/figures/explain/outcomes_population_pearson.png"><img src="assets/figures/explain/outcomes_population_pearson.png" alt="Input–outcome correlations, population-weighted Pearson (PR #14)" loading="lazy"></a><figcaption>Input–outcome correlations, population-weighted Pearson (PR #14)</figcaption></figure></div></details>
+<nav class="pager" id="pager" aria-label="Previous and next part"></nav>
+</main>
+<footer class="foot"><p>Draft results from open pull requests on an unpublished data snapshot. Predictive comparisons, not causal effects. Each page is maintained by its owner in <code>web/site/</code>.</p></footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feature deletion · ActivityGap</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<!-- Owner: A · Zirui (ablation.html). Shared pieces live in assets/style.css and assets/site.js (talk order and menu). -->
+<header class="top"><a class="brand" href="index.html">ActivityGap</a><nav id="site-nav" aria-label="Parts of the talk"></nav></header>
+<main>
+<header class="opener">
+<p class="kicker" id="part">Feature deletion</p>
+<p class="question">Several county inputs are strongly correlated. Does removing some of them improve held-out prediction?</p>
+<h1>Dropping correlated inputs rarely improves prediction; 5 of 63 changes are distinguishable from zero.</h1>
+<ul class="points">
+<li>No tested input set improves every outcome, algorithm and weighting; the full 12 inputs stay the reference.</li>
+<li>Ridge for physical inactivity without intersection density, age 65+ share and income is a candidate for further validation: R² 0.6461 → 0.6564 (ΔR² +0.0103, 95% CI [+0.0017, +0.0187]).</li>
+<li>Correlated is not redundant: dropping age 65+ share lowers XGBoost diabetes R² by 0.0079 (95% CI [−0.0155, −0.0020]).</li>
+<li>Intervals are not corrected for multiple comparisons, and population weighting changes several conclusions.</li>
+</ul>
+<p class="byline">Zirui · from <a title="Reference in the private research repository">PR #17</a></p>
+</header>
+<h2>Variants</h2><p>Each variant removes inputs from the full model and is refit on the same counties and state folds; Lasso and Ridge penalties are retuned, XGBoost settings stay fixed.</p><div class="table-wrap"><table class="data">
+<thead><tr><th>Variant</th><th>Removed inputs</th><th class="num">Inputs left</th></tr></thead>
+<tbody>
+<tr><td>full</td><td>None</td><td class="num">12</td></tr>
+<tr><td>no_intersections</td><td>Intersection density</td><td class="num">11</td></tr>
+<tr><td>no_walkability</td><td>Walkability index</td><td class="num">11</td></tr>
+<tr><td>no_age65</td><td>Age 65+ share</td><td class="num">11</td></tr>
+<tr><td>no_median_age</td><td>Median age</td><td class="num">11</td></tr>
+<tr><td>no_income</td><td>Median income</td><td class="num">11</td></tr>
+<tr><td>reduced10</td><td>Intersection density, age 65+ share</td><td class="num">10</td></tr>
+<tr><td>reduced9</td><td>Intersection density, age 65+ share, median income</td><td class="num">9</td></tr>
+</tbody></table></div><div class="figs"><figure class="fig"><a href="assets/figures/ablation/delta_r2_heatmap.png"><img src="assets/figures/ablation/delta_r2_heatmap.png" alt="ΔR² for every deletion, primary (PR #17)" loading="lazy"></a><figcaption>ΔR² for every deletion, primary (PR #17)</figcaption></figure><figure class="fig"><a href="assets/figures/ablation/delta_r2_heatmap_population.png"><img src="assets/figures/ablation/delta_r2_heatmap_population.png" alt="ΔR² for every deletion, population-weighted (PR #17)" loading="lazy"></a><figcaption>ΔR² for every deletion, population-weighted (PR #17)</figcaption></figure></div><h2>Changes whose interval excludes zero</h2><div class="table-wrap"><table class="data">
+<caption>Primary analysis; 95% intervals from 1,000 paired whole-state bootstrap draws.</caption>
+<thead><tr><th>Algorithm</th><th>Outcome</th><th>Removed inputs</th><th class="num">R² full → reduced</th><th class="num">ΔR²</th><th class="num">95% CI</th></tr></thead>
+<tbody>
+<tr><td>Ridge</td><td>Physical inactivity</td><td>Intersection density, age 65+ share, median income</td><td class="num">0.6461 → 0.6564</td><td class="num">+0.0103</td><td class="num">[+0.0017, +0.0187]</td></tr>
+<tr><td>Lasso</td><td>Diabetes</td><td>Intersection density</td><td class="num">0.8139 → 0.8163</td><td class="num">+0.0024</td><td class="num">[+0.0007, +0.0049]</td></tr>
+<tr><td>XGBoost</td><td>Diabetes</td><td>Walkability index</td><td class="num">0.8394 → 0.8368</td><td class="num">−0.0026</td><td class="num">[−0.0053, 0.0000]</td></tr>
+<tr><td>XGBoost</td><td>Diabetes</td><td>Intersection density, age 65+ share</td><td class="num">0.8394 → 0.8331</td><td class="num">−0.0063</td><td class="num">[−0.0131, −0.0005]</td></tr>
+<tr><td>XGBoost</td><td>Diabetes</td><td>Age 65+ share</td><td class="num">0.8394 → 0.8315</td><td class="num">−0.0079</td><td class="num">[−0.0155, −0.0020]</td></tr>
+</tbody></table></div><p class="aside">Exploratory comparisons on reused folds; the largest observed gain should not be read as a fresh estimate.</p>
+<nav class="pager" id="pager" aria-label="Previous and next part"></nav>
+</main>
+<footer class="foot"><p>Draft results from open pull requests on an unpublished data snapshot. Predictive comparisons, not causal effects. Each page is maintained by its owner in <code>web/site/</code>.</p></footer>
+</body>
+</html>

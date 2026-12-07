@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data · ActivityGap</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<!-- Owners: B · Yu (data tables) and C · Leafred (EDA) (data.html). Shared pieces live in assets/style.css and assets/site.js (talk order and menu). -->
+<header class="top"><a class="brand" href="index.html">ActivityGap</a><nav id="site-nav" aria-label="Parts of the talk"></nav></header>
+<main>
+<header class="opener">
+<p class="kicker" id="part">Data</p>
+<p class="question">What data do the analyses stand on?</p>
+<h1>Every analysis reads the same two tables, 69 cities and 3,142 counties.</h1>
+<ul class="points">
+<li>Two analysis tables: 69 cities × 215 columns and 3,142 counties × 211 columns, each with unique GEOIDs; counties fall in 51 state groups (50 states and DC).</li>
+<li>All six exported CDC prevalence estimates and the seven non-transit EPA means are complete in both tables.</li>
+<li>Transit-distance means are missing in 80.5% of counties, so transit stays out of the county models.</li>
+<li>Some predictors carry nearly the same information: in counties, log intersection density and log pedestrian-network density correlate at 0.947.</li>
+<li>The Nov 7 revised masters changed only residential and employment density, in 3 cities and 30 counties (for example, Minneapolis employment density went from 171.85 to 21.28).</li>
+<li>Rio Arriba County, NM has no ACS income; models impute missing demographics inside training folds only.</li>
+</ul>
+<p class="byline">Yu and Leafred · from <a title="Reference in the private research repository">PR #7</a>, <a title="Reference in the private research repository">PR #9</a></p>
+</header>
+<h2>Sources</h2><div class="table-wrap"><table class="data">
+<thead><tr><th>Source</th><th>What it provides</th><th>Used in</th></tr></thead>
+<tbody>
+<tr><td>Althoff et al. (2017) release</td><td>Smartphone step data: step inequality (Gini) and mean steps for 69 US cities; country statistics; Walk Score</td><td>Starting point, Layer 1, Bridge</td></tr>
+<tr><td>EPA Smart Location Database</td><td>Built environment: walkability index, intersection density, land-use mix, densities, transit distance (population-weighted, with coverage)</td><td>Layer 1, Layer 2</td></tr>
+<tr><td>American Community Survey</td><td>Demographics: income, poverty, age, race and ethnicity shares, education</td><td>Layer 1, Layer 2</td></tr>
+<tr><td>CDC PLACES 2020</td><td>Prevalence of physical inactivity, obesity and diabetes (crude and age-adjusted)</td><td>Bridge, Layer 2</td></tr>
+</tbody></table></div><h2>From master files to analysis tables</h2><ul><li>Yu's revised <code>city_master_1pct.csv</code> and <code>county_master_1pct.csv</code> (Nov 7) are the single source. Their SHA-256 hashes are pinned in <code>config/sources.json</code>; a changed or missing file stops the build.</li><li><code>data/masters.py</code> turns them into the schema tables (<code>epa</code>, <code>acs</code>, <code>places</code>, <code>merged</code>) for cities and counties. ACS shares are computed from raw counts; median age is interpolated from age bands; GEOIDs keep their leading zeros.</li><li>Raw downloads and per-unit predictions stay on the shared Drive, never in Git.</li></ul><h2>County model inputs</h2><div class="table-wrap"><table class="data">
+<thead><tr><th>Group</th><th>County model inputs</th></tr></thead>
+<tbody>
+<tr><td>Demographic (9)</td><td>Median income, Poverty share, Median age, Age 65+ share, White non-Hispanic share, Black share, Hispanic share, Asian share, Bachelor&#x27;s degree share</td></tr>
+<tr><td>Built environment (3)</td><td>Walkability index, Intersection density, Land-use mix</td></tr>
+<tr><td>Excluded</td><td>Transit distance: EPA has no transit data for 80.5% of counties (used at city level only)</td></tr>
+</tbody></table></div><h2>Exploratory data analysis</h2><p class="aside">From the EDA notebook (C · Leafred). Click a figure to enlarge.</p><div class="figs"><figure class="fig"><a href="assets/figures/data/eda_01.png"><img src="assets/figures/data/eda_01.png" alt="Missingness by record (PR #9)" loading="lazy"></a><figcaption>Missingness by record (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_02.png"><img src="assets/figures/data/eda_02.png" alt="Transit population coverage (PR #9)" loading="lazy"></a><figcaption>Transit population coverage (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_03.png"><img src="assets/figures/data/eda_03.png" alt="City predictor distributions (PR #9)" loading="lazy"></a><figcaption>City predictor distributions (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_04.png"><img src="assets/figures/data/eda_04.png" alt="County predictor distributions (PR #9)" loading="lazy"></a><figcaption>County predictor distributions (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_05.png"><img src="assets/figures/data/eda_05.png" alt="City target and baseline distributions (PR #9)" loading="lazy"></a><figcaption>City target and baseline distributions (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_06.png"><img src="assets/figures/data/eda_06.png" alt="Predictor correlation matrices (PR #9)" loading="lazy"></a><figcaption>Predictor correlation matrices (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_07.png"><img src="assets/figures/data/eda_07.png" alt="Density and street-network overlap (PR #9)" loading="lazy"></a><figcaption>Density and street-network overlap (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_08.png"><img src="assets/figures/data/eda_08.png" alt="Exploratory city target relationships (PR #9)" loading="lazy"></a><figcaption>Exploratory city target relationships (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_09.png"><img src="assets/figures/data/eda_09.png" alt="Crude and age-adjusted outcome comparisons (PR #9)" loading="lazy"></a><figcaption>Crude and age-adjusted outcome comparisons (PR #9)</figcaption></figure><figure class="fig"><a href="assets/figures/data/eda_10.png"><img src="assets/figures/data/eda_10.png" alt="Geographic representation (PR #9)" loading="lazy"></a><figcaption>Geographic representation (PR #9)</figcaption></figure></div>
+<nav class="pager" id="pager" aria-label="Previous and next part"></nav>
+</main>
+<footer class="foot"><p>Draft results from open pull requests on an unpublished data snapshot. Predictive comparisons, not causal effects. Each page is maintained by its owner in <code>web/site/</code>.</p></footer>
+</body>
+</html>
